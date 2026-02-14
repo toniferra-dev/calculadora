@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de tamaños de impresión - Descubre qué tamaño de papel necesitas para imprimir tus imágenes sin perder calidad">
+    <title>Calculadora de Tamaños de Impresión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Calculadora de Tamaños de Impresión</h1>
+            <p class="subtitle">Descubre el tamaño máximo de impresión de tus imágenes sin perder calidad</p>
+        </header>
+
+        <main>
+            <!-- Sección de carga de imagen -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Arrastra tu imagen aquí o haz clic para seleccionar</p>
+                    <p class="upload-hint">Formatos soportados: JPG, PNG, TIFF, BMP, WebP</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </section>
+
+            <!-- Sección de vista previa y datos de imagen -->
+            <section class="info-section" id="infoSection" style="display: none;">
+                <div class="image-preview">
+                    <img id="previewImage" src="" alt="Vista previa de la imagen">
+                </div>
+
+                <div class="image-data">
+                    <h2>Información de la Imagen</h2>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="data-label">Dimensiones:</span>
+                            <span class="data-value" id="dimensions">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Resolución:</span>
+                            <span class="data-value" id="resolution">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Tamaño:</span>
+                            <span class="data-value" id="fileSize">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Formato:</span>
+                            <span class="data-value" id="format">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuración -->
+            <section class="settings-section" id="settingsSection" style="display: none;">
+                <h2>Configuración</h2>
+                <div class="settings-controls">
+                    <div class="control-group">
+                        <label for="unitSelect">Unidades:</label>
+                        <select id="unitSelect">
+                            <option value="cm">Centímetros (cm)</option>
+                            <option value="inches">Pulgadas (in)</option>
+                        </select>
+                    </div>
+                    <button id="newImageBtn" class="btn-secondary">Nueva Imagen</button>
+                </div>
+            </section>
+
+            <!-- Sección de resultados -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Tamaños de Impresión Recomendados</h2>
+
+                <!-- Tamaños óptimos -->
+                <div class="quality-section">
+                    <h3 class="quality-excellent">Calidad Excelente (300 DPI)</h3>
+                    <div id="excellent-results" class="size-grid"></div>
+                </div>
+
+                <div class="quality-section">
+                    <h3 class="quality-good">Calidad Buena (200 DPI)</h3>
+                    <div id="good-results" class="size-grid"></div>
+                </div>
+
+                <div class="quality-section">
+                    <h3 class="quality-acceptable">Calidad Aceptable (150 DPI)</h3>
+                    <div id="acceptable-results" class="size-grid"></div>
+                </div>
+
+                <!-- Formatos estándar -->
+                <div class="standard-formats">
+                    <h3>Formatos de Papel Estándar</h3>
+                    <div id="standard-results" class="format-grid"></div>
+                </div>
+
+                <!-- Explicación -->
+                <div class="info-box">
+                    <h4>¿Qué significan estos resultados?</h4>
+                    <ul>
+                        <li><strong>300 DPI (Excelente):</strong> Calidad profesional, ideal para fotografías y materiales impresos de alta calidad.</li>
+                        <li><strong>200 DPI (Buena):</strong> Calidad muy buena, adecuada para la mayoría de impresiones fotográficas.</li>
+                        <li><strong>150 DPI (Aceptable):</strong> Calidad suficiente para impresiones casuales y documentos.</li>
+                        <li><strong>DPI:</strong> Puntos por pulgada - mayor DPI significa más detalle y mejor calidad de impresión.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Calculadora de Tamaños de Impresión | Todos los cálculos se realizan en tu navegador</p>
+        </footer>
+    </div>
+
+    <script src="js/imageAnalyzer.js"></script>
+    <script src="js/printCalculator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
